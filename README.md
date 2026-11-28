@@ -11,7 +11,7 @@
 
 ## Web Apps & Tools
 <ul>
-  <li>🌋 <strong><a href="https://github.com/BontoJamesRod/Mayon-Radar-Watch">Mayon-Radar-Watch</a></strong> - Compares NISAR radar passes ~12 days apart to flag fresh ash, rock and lava in Mayon Volcano's river channels. NASA Space Apps Challenge 2026, "Dancing with the SARs" (<a href="https://bontojamesrod.github.io/Mayon-Radar-Watch/">live</a>)</li>
+  <li>🌋 <strong><a href="https://github.com/BontoJamesRod/Mayon-Radar-Watch">Mayon-Radar-Watch</a></strong> - Compares NISAR radar passes ~12 days apart to flag fresh ash, rock and lava in Mayon Volcano's river channels. 🏆 NASA Space Apps 2026 Legazpi: "Dancing with the SARs" challenge winner, 2nd Runner Up, Best Local Disaster Insight, Global Nominee. I led the team as Web GIS developer and data scientist (<a href="https://bontojamesrod.github.io/Mayon-Radar-Watch/">live</a>)</li>
   <li>🧮 <strong><a href="https://github.com/BontoJamesRod/kmap-solver">kmap-solver</a></strong> - Karnaugh map solver for 2–6 variables: every minimal answer, step-by-step tabular method, circuit diagram (<a href="https://bontojamesrod.github.io/kmap-solver/">live</a>)</li>
   <li>🗺️ <strong><a href="https://github.com/BontoJamesRod/bupmapmapmap">BUP Navi</a></strong> - No-login campus map for BU Polangui with walking directions, offline mode and printable QR signs (<a href="https://bontojamesrod.github.io/bupmapmapmap/">live</a>)</li>
   <li>🪪 <strong><a href="https://github.com/BontoJamesRod/esmiringboys">Kaligtasan ID</a></strong> - Household QR ID system for evacuation centers in Albay, with an offline scanner app for volunteers (<a href="https://bontojamesrod.github.io/esmiringboys/">live</a>)</li>
@@ -42,7 +42,7 @@
 ## Experience
 <ul>
   <li><strong>ML Engineering Intern</strong>, FlyRank AI - Aug 2026 – present</li>
-  <li><strong>Full-Stack Developer Intern</strong>, Accelerate CPD - Jul – Sep 2026. Modernized how the company runs its on-site and online CPD seminars: moved its document and records work off spreadsheets into a web system with built-in data analysis. Sole developer, schema to production</li>
+  <li><strong>Full-Stack Developer Intern</strong>, Accelerate CPD - Jul – Sep 2026. Led the digital modernization of the company's seminar operations and designed the analytics layer behind its management reporting. Sole engineer, data model to production</li>
   <li><strong>Lead Academic Director</strong>, BU ICpEP Student Edition - Event head for the "Intelligent Vision" webinar on ML and image processing, and the org Quiz Bowl</li>
 </ul>
 
@@ -101,7 +101,8 @@ Up to date on LinkedIn. Message me there for the PDF.
 
 - Dean's Lister, Bicol University Polangui (second year)
 - TESDA Programming (Java) NC III
-- NASA Space Apps Challenge 2026 participant, "Dancing with the SARs"
+- NASA Space Apps Challenge 2026, Legazpi City (46 teams): "Dancing with the SARs" challenge winner, 2nd Runner Up, and Best Local Disaster Insight with Mayon Radar Watch, as Project Lead of Team Angkol Claude
+- NASA Space Apps 2026 Global Nominee, representing Legazpi City and the Bicol Region in global judging
 - AI4AI Hackathon participant, Bicol University Polangui
 
 ---
