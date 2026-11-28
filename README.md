@@ -39,10 +39,6 @@
   <li><strong>Lead Academic Director</strong>, BU ICpEP Student Edition - Event head for the "Intelligent Vision" webinar on ML and image processing, and the org Quiz Bowl</li>
 </ul>
 
-## GitHub Activity
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=BontoJamesRod&hide_border=true&theme=github-compact" alt="James Rod's GitHub contribution graph" />
-
 ## What I Use
 
 ### Languages
