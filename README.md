@@ -31,7 +31,7 @@
 
 ## In Progress
 <ul>
-  <li>🎨 <strong><a href="https://github.com/BontoJamesRod/porti">porti</a></strong> - My portfolio, told as one day from dawn to night as you scroll. Not finished yet</li>
+  <li>🎨 <strong><a href="https://github.com/BontoJamesRod/porti">porti</a></strong> - My portfolio, told as one day from dawn to night as you scroll (<a href="https://bontojamesrod.github.io/porti/">live</a>)</li>
 </ul>
 
 ## Hardware
@@ -88,7 +88,8 @@
 
 ## Resume
 
-Up to date on LinkedIn. Message me there for the PDF.
+[![View](https://img.shields.io/badge/-View-000000?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://bontojamesrod.github.io/porti/assets/James_Rod_Bonto_Resume.pdf)
+[![Portfolio](https://img.shields.io/badge/-Portfolio-3f4852?style=flat-square)](https://bontojamesrod.github.io/porti/)
 
 ## Connect
 
