@@ -1,8 +1,8 @@
 # Hi, I'm James Rod 👋
 
-📍 **Albay, Philippines** | 🎓 **Computer Engineering @ Bicol University Polangui** | 🛠️ **Web apps, AI agents, and hardware**
+📍 **Albay, Philippines** | 💻 **Full-Stack Developer** | 🎓 **Computer Engineering @ Bicol University Polangui**
 
-> I build tools for problems around me, from a campus map to a volcano watch.
+> Full-stack web (React, Node.js, Express, PostgreSQL) · Python data pipelines and GIS / SAR remote sensing · AI agents (Claude API, MCP) · Embedded systems and PCB design
 
 ## AI & Agents
 <ul>
@@ -22,6 +22,13 @@
   <li>🗂️ <strong><a href="https://github.com/BontoJamesRod/automated-file-manager">automated-file-manager</a></strong> - Python CLI that sorts files by type, catches duplicates by content, and can undo every run</li>
 </ul>
 
+## Private Work
+<ul>
+  <li>🏢 <strong>accelerate-task-system</strong> 🔒 - Task management system for Accelerate CPD: supervisors intake client work, assign it to staff and track it through a status workflow, with sales and workload analytics. React 19, Express 5, Prisma, PostgreSQL, JWT</li>
+  <li>🏠 <strong>silungan</strong> 🔒 - Flood shelter app that assigns each household a ranked chain of host shelters before a flood and reroutes automatically if a host declines. Offline-first; TypeScript, React, IndexedDB</li>
+  <li>🌦️ <strong>airlock</strong> 🔒 - Weather app that turns storm preparedness into the gameplay, with an offline arcade for when the signal drops. TypeScript</li>
+</ul>
+
 ## In Progress
 <ul>
   <li>🎨 <strong><a href="https://github.com/BontoJamesRod/porti">porti</a></strong> - My portfolio, told as one day from dawn to night as you scroll. Not finished yet</li>
@@ -35,7 +42,7 @@
 ## Experience
 <ul>
   <li><strong>ML Engineering Intern</strong>, FlyRank AI - Aug 2026 – present</li>
-  <li><strong>Full-Stack Developer Intern</strong>, Accelerate CPD - Jul – Sep 2026. Sole developer of the internal system their Business Support team uses daily (private repo)</li>
+  <li><strong>Full-Stack Developer Intern</strong>, Accelerate CPD - Jul – Sep 2026. Modernized how the company runs its on-site and online CPD seminars: moved its document and records work off spreadsheets into a web system with built-in data analysis. Sole developer, schema to production</li>
   <li><strong>Lead Academic Director</strong>, BU ICpEP Student Edition - Event head for the "Intelligent Vision" webinar on ML and image processing, and the org Quiz Bowl</li>
 </ul>
 
