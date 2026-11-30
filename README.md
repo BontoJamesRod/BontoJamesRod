@@ -13,13 +13,8 @@
 <ul>
   <li>🌋 <strong><a href="https://github.com/BontoJamesRod/Mayon-Radar-Watch">Mayon-Radar-Watch</a></strong> - Compares NISAR radar passes ~12 days apart to flag fresh ash, rock and lava in Mayon Volcano's river channels. 🏆 NASA Space Apps 2026 Legazpi: "Dancing with the SARs" challenge winner, 2nd Runner Up, Best Local Disaster Insight, Global Nominee. I led the team as Web GIS developer and data scientist (<a href="https://bontojamesrod.github.io/Mayon-Radar-Watch/">live</a>)</li>
   <li>🧮 <strong><a href="https://github.com/BontoJamesRod/kmap-solver">kmap-solver</a></strong> - Karnaugh map solver for 2–6 variables: every minimal answer, step-by-step tabular method, circuit diagram (<a href="https://bontojamesrod.github.io/kmap-solver/">live</a>)</li>
-  <li>🗺️ <strong><a href="https://github.com/BontoJamesRod/bupmapmapmap">BUP Navi</a></strong> - No-login campus map for BU Polangui with walking directions, offline mode and printable QR signs (<a href="https://bontojamesrod.github.io/bupmapmapmap/">live</a>)</li>
-  <li>🪪 <strong><a href="https://github.com/BontoJamesRod/esmiringboys">Kaligtasan ID</a></strong> - Household QR ID system for evacuation centers in Albay, with an offline scanner app for volunteers (<a href="https://bontojamesrod.github.io/esmiringboys/">live</a>)</li>
-</ul>
-
-## Utilities
-<ul>
-  <li>🗂️ <strong><a href="https://github.com/BontoJamesRod/automated-file-manager">automated-file-manager</a></strong> - Python CLI that sorts files by type, catches duplicates by content, and can undo every run</li>
+  <li>🗺️ <strong><a href="https://github.com/BontoJamesRod/bup-navi">BUP Navi</a></strong> - No-login campus map for BU Polangui with walking directions, offline mode and printable QR signs (<a href="https://bontojamesrod.github.io/bupmapmapmap/">live</a>)</li>
+  <li>🪪 <strong><a href="https://github.com/BontoJamesRod/kaligtasan-id">Kaligtasan ID</a></strong> - Household QR ID system for evacuation centers in Albay, with an offline scanner app for volunteers (<a href="https://bontojamesrod.github.io/esmiringboys/">live</a>)</li>
 </ul>
 
 ## Private Work
