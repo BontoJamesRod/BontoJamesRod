@@ -98,6 +98,10 @@
 ![FPGA](https://img.shields.io/badge/-FPGA-555555?style=flat-square)
 ![EasyEDA](https://img.shields.io/badge/-EasyEDA-1765F4?style=flat-square)
 
+## GitHub Badges
+
+![GitHub badge progress](./badge-progress.svg)
+
 ## Resume
 
 [![View](https://img.shields.io/badge/-View-000000?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://bontojamesrod.github.io/porti/assets/James_Rod_Bonto_Resume.pdf)
