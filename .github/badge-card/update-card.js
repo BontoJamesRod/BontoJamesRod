@@ -2,7 +2,7 @@
 // Usage: node update-card.js <username> [output.svg]
 'use strict';
 const fs = require('node:fs');
-const { cardSvg, fastCloses, validUser } = require('./logic.js');
+const { BADGES, cardSvg, earnedFromProfile, fastCloses, validUser } = require('./logic.js');
 
 const PAIR_TOP = 48, PAIR_PAGES = 10;
 
@@ -24,7 +24,7 @@ const MAIN = `query($login: String!, $yolo: String!) {
     answers: repositoryDiscussionComments(onlyAnswers: true) { totalCount }
     repositories(first: 1, ownerAffiliations: OWNER, privacy: PUBLIC, orderBy: {field: STARGAZERS, direction: DESC}) { nodes { stargazerCount } }
     issues(last: 100, states: CLOSED) { nodes { createdAt closedAt } }
-    closedPrs: pullRequests(last: 100, states: [CLOSED, MERGED]) { nodes { createdAt closedAt } }
+    closedPrs: pullRequests(last: 100, states: CLOSED) { nodes { createdAt closedAt } }
   }
   yolo: search(type: ISSUE, first: 1, query: $yolo) { issueCount }
 }`;
@@ -63,6 +63,13 @@ async function readCounts(name) {
   } };
 }
 
+async function readEarned(login) {
+  try {
+    const res = await fetch('https://github.com/' + login, { headers: { 'User-Agent': 'badge-card', Accept: 'text/html' } });
+    return res.ok ? earnedFromProfile(await res.text()) : null;
+  } catch { return null; }
+}
+
 // The date alone is not a change, so a quiet week makes no commit.
 const sameCard = (a, b) => { const cut = (s) => s.replace(/public GitHub data, [^<]*/, ''); return cut(a) === cut(b); };
 
@@ -70,11 +77,14 @@ async function main([name, out = 'badge-progress.svg']) {
   if (!process.env.GITHUB_TOKEN) throw new Error('Set GITHUB_TOKEN first. The README shows how.');
   if (!name || !validUser(name)) throw new Error('Usage: node update-card.js <username> [output.svg]');
   const { login, counts } = await readCounts(name);
+  const earned = await readEarned(login);
+  // The profile is the truth for one-time badges; estimates only fill in when it cannot be read.
+  if (earned) for (const b of BADGES) if (b.oneOff) counts[b.id] = earned[b.id] ? 1 : 0;
   const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-  const svg = cardSvg(login, counts, date);
+  const svg = cardSvg(login, counts, date, earned);
   if (fs.existsSync(out) && sameCard(fs.readFileSync(out, 'utf8'), svg)) return console.log('No change.');
   fs.writeFileSync(out, svg);
-  console.log(`Wrote ${out}`, counts);
+  console.log(`Wrote ${out}`, counts, 'on profile:', earned);
 }
 
 module.exports = { sameCard };

@@ -8,6 +8,7 @@
   const BADGES = [
     { id: 'pull', name: 'Pull Shark', how: 'Get pull requests merged', tiers: [2, 16, 128, 1024],
       unit: ['merged pull request', 'merged pull requests'], effort: 1,
+      note: 'Public only; private merges can count too',
       tip: 'Pick an issue from the list below, or use pull requests for real changes in your own projects.' },
     { id: 'pair', name: 'Pair Extraordinaire', how: 'Co-author commits in merged pull requests', tiers: [1, 10, 24, 48],
       unit: ['co-authored commit', 'co-authored commits'], effort: 1.5, rough: true,
@@ -56,7 +57,8 @@
   }
 
   const FIVE_MINUTES = 5 * 60 * 1000;
-  const fastCloses = (items) => items.filter((i) => i.closed_at &&
+  // Merging fast does not earn Quickdraw, so merged pull requests are left out.
+  const fastCloses = (items) => items.filter((i) => i.closed_at && !(i.pull_request && i.pull_request.merged_at) &&
     new Date(i.closed_at) - new Date(i.created_at) <= FIVE_MINUTES);
 
   function topLanguages(repos) {
@@ -88,22 +90,42 @@
       .slice(0, max);
   }
 
+  // Reads the badges a public profile page shows. Null means none were found,
+  // which also happens when someone hides them, so callers fall back to estimates.
+  const SLUGS = { pull: 'pull-shark', pair: 'pair-extraordinaire', galaxy: 'galaxy-brain', star: 'starstruck', quick: 'quickdraw', yolo: 'yolo' };
+  function earnedFromProfile(html) {
+    const found = {};
+    for (const a of html.match(/<a\b[^>]*achievement=[\s\S]*?<\/a>/g) || []) {
+      const slug = a.match(/achievement=([a-z-]+)/)[1];
+      const badge = BADGES.find((b) => SLUGS[b.id] === slug);
+      if (!badge) continue;
+      const x = a.replace(/<[^>]*>/g, ' ').match(/\bx(\d)\b/);
+      const tier = Math.max(1, Math.min(badge.tiers.length, x ? Number(x[1]) : 1));
+      found[badge.id] = Math.max(found[badge.id] || 0, tier);
+    }
+    return Object.keys(found).length ? found : null;
+  }
+
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const fmt = (n) => n.toLocaleString('en-US');
 
   // A standalone file cannot read the page's tokens, so it carries its own colours.
-  function cardSvg(user, counts, date) {
+  // `earned` is optional: badge id to the tier number shown on the real profile.
+  function cardSvg(user, counts, date, earned = null) {
     const rows = BADGES.filter((b) => typeof counts[b.id] === 'number');
     const W = 480, top = 76, step = 34, H = top + rows.length * step + 30;
     const body = rows.map((b, i) => {
       const y = top + i * step, p = progress(b, counts[b.id]);
+      const have = (earned && earned[b.id]) || 0;
       const w = 150, gap = 4, seg = (w - gap * (b.tiers.length - 1)) / b.tiers.length;
-      const rail = p.fills.map((f, k) => {
+      const rail = p.fills.map((fill, k) => {
+        const f = k < have ? 1 : fill;
         const x = 176 + k * (seg + gap);
         return `<rect x="${x.toFixed(1)}" y="${y - 8}" width="${seg.toFixed(1)}" height="8" rx="2" fill="#343a41"/>` +
           (f ? `<rect x="${x.toFixed(1)}" y="${y - 8}" width="${(seg * f).toFixed(1)}" height="8" rx="2" fill="#6cb8f5"/>` : '');
       }).join('');
-      const label = b.oneOff ? (p.reached ? 'Likely earned' : 'Not yet')
+      const label = b.oneOff ? (have ? 'Earned' : p.reached ? 'Likely earned' : 'Not yet')
+        : have > p.reached ? `${TIER_NAMES[have - 1]} earned`
         : p.next === null ? `${fmt(counts[b.id])}, top tier` : `${fmt(counts[b.id])} of ${fmt(p.next)}`;
       return `<text x="24" y="${y}" fill="#eceff2" font-size="14">${esc(b.name)}</text>${rail}` +
         `<text x="456" y="${y}" fill="#c4c9cf" font-size="13" text-anchor="end">${esc(label)}</text>`;
@@ -114,7 +136,7 @@
       `<text x="24" y="${H - 16}" fill="#9da3aa" font-size="12">Estimated from public GitHub data, ${esc(date)}</text></svg>`;
   }
 
-  const api = { BADGES, TIER_NAMES, validUser, progress, easiest, fastCloses, topLanguages, addSnapshot, change, rankIssues, cardSvg, fmt };
+  const api = { BADGES, TIER_NAMES, validUser, progress, easiest, fastCloses, topLanguages, addSnapshot, change, rankIssues, earnedFromProfile, cardSvg, fmt };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Badges = api;
 })(globalThis);
